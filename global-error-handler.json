@@ -1,0 +1,55 @@
+{
+  "name": "Global Automation Error Handler \u2014 Template",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "225167e9-4ef5-443c-b6a9-df824a11b82b",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "admin@example.invalid",
+        "subject": "={{ \"Automation failed: \" + ($json.workflow?.name ?? \"Unknown workflow\") }}",
+        "emailType": "text",
+        "message": "=Workflow: {{ $json.workflow?.name ?? \"Unknown\" }}\nFailed node: {{ $json.execution?.lastNodeExecuted ?? \"Trigger or unknown\" }}\nExecution ID: {{ $json.execution?.id ?? \"Unavailable\" }}\nTime: {{ $now.toISO() }}\nReview: {{ $json.execution?.url ?? \"Open n8n Executions\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "c4a6cd52-879d-4dfd-8e3b-b813a9124bc7",
+      "name": "Notify Administrator"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notify Administrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "tags": []
+}
